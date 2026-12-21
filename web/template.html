@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Turnweave • Run comparison</title>
+<style>/* CSS */</style>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg width="34" height="35" viewBox="0 0 34 35" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#563adc"/><path d="M6 10C19 10 15 24 28 24M6 24C19 24 15 10 28 10M6 17H28" stroke="white" fill="none" stroke-width="2.8"/></svg>Turnweave</div>
+    <div class="local"><i></i>Offline workspace</div>
+    <button id="reset">Load demo</button>
+    <button id="save" class="primary">↓ &nbsp;Export summary</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h1>Run comparison</h1>
+    <span id="mode"></span>
+    <button id="help">Supported formats &nbsp; ?</button>
+  </div>
+  <div class="pair">
+    <button class="load" id="base"><b>A</b><span>Baseline <strong></strong></span><em>Import ↑</em></button>
+    <button class="load" id="next"><b>B</b><span>Candidate <strong></strong></span><em>Import ↑</em></button>
+  </div>
+  <input hidden type="file" accept=".json,application/json" id="file">
+  <p id="error" role="alert" hidden></p>
+  <section id="metrics" aria-label="Run metrics"></section>
+  <section class="card map">
+    <div class="top"><h2>Call paths</h2><div id="legend"><span>Same</span><span>Changed</span><span>Added</span><span>Removed</span></div></div>
+    <div class="scroll" id="scroll"><div id="plot"></div></div>
+    <div id="navigation"><button id="first">First difference</button><span id="note"></span><button id="prev" aria-label="Previous difference">←</button><button id="forward" aria-label="Next difference">→</button></div>
+  </section>
+  <div class="bottom">
+    <section class="card">
+      <div class="top"><h2>Call log</h2><label><input type="checkbox" id="filter"> Differences only</label></div>
+      <div class="row labels"><span>#</span><span>Tool</span><span>Baseline</span><span>Candidate</span><span>Change</span></div>
+      <div id="rows"></div>
+    </section>
+    <section class="card detail">
+      <div class="top"><h2>Inspector</h2><span id="badge"></span></div>
+      <div id="inspect"></div>
+    </section>
+  </div>
+  <footer>Turnweave &nbsp; / &nbsp; v0.1.0 &nbsp; · &nbsp; Local processing only &nbsp; · &nbsp; Summary exports omit names, arguments and results.</footer>
+</main>
+<dialog id="guide">
+  <form method="dialog"><button style="float:right">Close</button></form>
+  <h2>Compare two traces</h2>
+  <p>Click a run or drop a JSON file onto it. Load both runs to replace the demo. Each file can contain up to 1,500 calls and 8 MiB.</p>
+  <p>Use a Claude Messages or OpenAI Chat Completions message array, optionally wrapped in a messages object. Include the tool calls and their results. Missing results appear as pending.</p>
+  <p>For timing or explicit status, use this format.</p>
+  <pre>{"steps": [
+  {"name": "search", "args": {"q": "cart"},
+   "status": "ok", "ms": 250}
+]}</pre>
+  <p>Allowed statuses are ok, pending and error. Time is optional. Tool time adds durations, including overlapping calls. The chart shows sequence, independent of duration.</p>
+  <p>Turnweave compares tool names, argument values and statuses. It ignores message text, output bodies and timing differences. Arguments are visible in the inspector. Use synthetic data for public screenshots.</p>
+</dialog>
+<script>/* JS */</script>
+</html>

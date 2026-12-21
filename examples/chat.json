@@ -1,0 +1,8 @@
+[
+  {"role":"assistant","content":null,"tool_calls":[
+    {"id":"x","type":"function","function":{"name":"tests_run","arguments":"{\"suite\":\"cart\"}"}},
+    {"id":"y","type":"function","function":{"name":"lint_check","arguments":"{}"}}
+  ]},
+  {"role":"tool","tool_call_id":"y","content":"No warnings."},
+  {"role":"tool","tool_call_id":"x","content":"Passed."}
+]

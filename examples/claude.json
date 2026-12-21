@@ -1,0 +1,13 @@
+{
+  "messages": [
+    {"role":"user","content":"Check the cart tests."},
+    {"role":"assistant","content":[
+      {"type":"tool_use","id":"test_1","name":"tests_run","input":{"suite":"cart"}},
+      {"type":"tool_use","id":"lint_2","name":"lint_check","input":{}}
+    ]},
+    {"role":"user","content":[
+      {"type":"tool_result","tool_use_id":"lint_2","content":"No warnings."},
+      {"type":"tool_result","tool_use_id":"test_1","is_error":true,"content":"Suite failed."}
+    ]}
+  ]
+}

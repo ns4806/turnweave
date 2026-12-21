@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="374" viewBox="0 0 1200 374" role="img" aria-label="Turnweave sample comparison. Call five failed, two extra calls followed. Total tool time increased from five to 14.8 seconds.">
+  <rect width="1200" height="374" rx="23" fill="#17152d"/>
+  <g font-family="Arial, sans-serif" fill="white">
+    <rect x="48" y="40" width="52" height="52" rx="15" fill="#7155f5"/>
+    <path d="M57 55C76 55 72 77 91 77M57 77C76 77 72 55 91 55M57 66H91" fill="none" stroke="white" stroke-width="4"/>
+    <text x="117" y="81" font-weight="bold" font-size="44" letter-spacing="-2">Turnweave</text>
+    <text x="1150" y="70" text-anchor="end" fill="#c2b7ff" font-family="monospace" font-size="16">OFFLINE AGENT TRACE DIFF</text>
+    <text x="49" y="135" font-size="23" fill="#cfcee6">Find the first call that changed.</text>
+    <rect x="523" y="165" width="92" height="157" rx="13" fill="#382b37" stroke="#f3a754"/>
+    <text x="569" y="193" text-anchor="middle" fill="#ffbd7e" font-size="15" font-family="monospace">#05</text>
+    <text x="47" y="229" font-size="18">Baseline</text><text x="47" y="300" font-size="18">Candidate</text>
+    <text x="1149" y="229" text-anchor="end" font-size="21" fill="#bdb3ff">5.0 s</text>
+    <text x="1149" y="300" text-anchor="end" font-size="21" fill="#ffbd7e">14.8 s</text>
+    <path d="M194 223H569 C650 223 769 223 851 223H1039 M194 294H1039" stroke="#7666ca" stroke-width="4" fill="none"/>
+    <path d="M569 294H851" stroke="#3fd6b5" stroke-width="4"/>
+    <path d="M194 223V294M288 223V294M382 223V294M476 223V294M569 223V294M851 223V294M945 223V294M1039 223V294" stroke="#71678e" stroke-dasharray="4 5" stroke-width="2"/>
+    <g fill="#af9eff" stroke="#272141" stroke-width="4">
+      <circle cx="194" cy="223" r="11"/><circle cx="288" cy="223" r="11"/><circle cx="382" cy="223" r="11"/><circle cx="476" cy="223" r="11"/>
+      <circle cx="851" cy="223" r="11"/><circle cx="945" cy="223" r="11"/><circle cx="1039" cy="223" r="11"/>
+      <circle cx="194" cy="294" r="11"/><circle cx="288" cy="294" r="11"/><circle cx="382" cy="294" r="11"/><circle cx="476" cy="294" r="11"/>
+      <circle cx="851" cy="294" r="11"/><circle cx="945" cy="294" r="11"/><circle cx="1039" cy="294" r="11"/>
+      <circle cx="569" cy="223" r="12" fill="#ffae5d"/><circle cx="569" cy="294" r="14" fill="#ffae5d"/>
+      <circle cx="663" cy="294" r="12" fill="#44dfbb"/><circle cx="757" cy="294" r="12" fill="#44dfbb"/>
+    </g>
+    <path d="M564 289l10 10M574 289l-10 10" stroke="#382b37" stroke-width="3"/>
+    <text x="569" y="349" fill="#ffbf80" text-anchor="middle" font-size="16" font-family="monospace">tests.run</text>
+    <text x="710" y="349" fill="#5ee5c6" text-anchor="middle" font-size="16" font-family="monospace">+2 calls</text>
+  </g>
+</svg>

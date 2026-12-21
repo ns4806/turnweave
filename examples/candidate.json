@@ -1,0 +1,14 @@
+{
+  "steps": [
+    {"name":"git.status","args":{},"status":"ok","ms":90},
+    {"name":"files.find","args":{"glob":"src/**/*.ts"},"status":"ok","ms":405},
+    {"name":"files.read","args":{"path":"src/cart.ts"},"status":"ok","ms":180},
+    {"name":"code.patch","args":{"file":"src/cart.ts","fix":"round cents"},"status":"ok","ms":920},
+    {"name":"tests.run","args":{"suite":"all","timeout":5000},"status":"error","ms":5000},
+    {"name":"logs.read","args":{"lines":50},"status":"ok","ms":150},
+    {"name":"tests.run","args":{"suite":"all","timeout":10000},"status":"ok","ms":7150},
+    {"name":"lint.check","args":{"scope":"changed"},"status":"ok","ms":580},
+    {"name":"git.diff","args":{"staged":false},"status":"ok","ms":125},
+    {"name":"report.write","args":{"format":"markdown"},"status":"ok","ms":200}
+  ]
+}
